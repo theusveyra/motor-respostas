@@ -18,7 +18,7 @@
   if (q.get('tema') === 'escuro') document.body.className = 'dark';
   if (q.get('w')) document.getElementById('m').style.maxWidth = q.get('w') + 'px';
   window.DEMO = {
-    resumo: 'Demonstração do motor: mapa, cena, passos, corrida, números, cartões, quiz e ações.',
+    resumo: 'Demonstração do motor: mapa, cena, organograma, linha do tempo, funil, gráficos, tabela, passos, corrida, números, cartões, quiz e ações.',
     tema: q.get('tema') || undefined,
     blocos: [
       { t: 'nota', tom: 'info', x: 'Tudo aqui foi montado só com dados. Clica, aperta e explora.' },
@@ -65,6 +65,21 @@
         { n: 'Save & Run All', s: 'Em segundo plano', d: 'Roda até 12h sem aba aberta. O link muda a cada vez.', ic: 'cloud', top: true, tag: 'recomendado', p: 'Como usar o Save & Run All?' },
         { n: 'Colab pago', s: 'A partir de R$ 58', d: 'Mais estável, mas custa unidades por hora.', ic: 'coin' }
       ] },
+      { t: 'arvore', h: 'Organograma', raiz: { n: 'Empresa', s: 'Diretoria', f: [
+        { n: 'Comercial', s: '3 pessoas', d: 'Traz e fecha clientes.', f: ['Pré-venda|Qualifica o lead|Filtra quem tem perfil.', 'Vendas|Fecha contrato|Negocia e assina.'] },
+        { n: 'Operação', s: '5 pessoas', d: 'Entrega o serviço.', f: ['Atendimento|Tira dúvidas|Responde o cliente.', 'Entrega|Faz o trabalho|Executa o serviço.'] },
+        { n: 'Financeiro', s: '2 pessoas', d: 'Cuida do caixa.', f: ['Cobrança|Recebe|Emite e cobra.', 'Contas|Paga|Controla despesas.'] }
+      ] } },
+      { t: 'linha', h: 'Linha do tempo', itens: [
+        'Jan 2026|Ideia|Primeiro rascunho do projeto.',
+        { q: 'Mar 2026', n: 'Primeira versão', s: 'Só o básico', d: 'Subiu com três telas.', ic: 'rocket' },
+        { q: 'Jun 2026', n: 'Hoje', s: 'Em teste', d: 'Dez clientes usando.', agora: true, ic: 'map-pin' },
+        'Set 2026|Próxima meta|Abrir para todo mundo.'
+      ] },
+      { t: 'funil', h: 'Funil', un: 'pessoas', itens: ['Visitas|1000', 'Leads|200', 'Conversas|120', 'Vendas|18'] },
+      { t: 'grafico', h: 'Gráfico de linha', tipo: 'linha', pre: 'R$ ', un: 'mil', x: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun'], series: [{ n: 'Vendas', v: [12, 18, 15, 22, 30, 28] }, { n: 'Meta', v: [15, 15, 20, 20, 25, 25] }], nota: 'Dados de exemplo' },
+      { t: 'grafico', h: 'Gráfico de pizza', tipo: 'pizza', un: 'clientes', itens: ['Orgânico|45', 'Anúncio|30', 'Indicação|25'] },
+      { t: 'tabela', h: 'Tabela', top: 1, cols: ['', 'Kaggle', 'Colab Pro', 'Máquina própria'], linhas: [['Preço', '*Grátis', 'R$ 58/mês', 'R$ 8.000+'], ['Tem GPU', true, true, true], ['Fica ligado sozinho', false, true, true], ['Horas por semana', 30, 100, 168]] },
       { t: 'quiz', h: 'Teste rápido', q: 'A sessão reiniciou. O que continua salvo?', ops: ['O modelo de 7 GB', 'O notebook com as células', 'A conta do chat'], certa: 1, ex: 'Isso. Só o notebook fica; o resto mora na máquina emprestada.' }
     ],
     acoes: [{ n: 'Desligar a sessão', p: 'Desliga a sessão do Kaggle agora', top: true, ic: 'power' }, 'Deixar ligada|Deixa a sessão ligada']
