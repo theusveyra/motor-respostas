@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Motor de respostas visuais - demonstração</title>
+<style>
+  body{margin:0;padding:24px;font-family:system-ui,sans-serif;background:#faf9f5;color:#1f1f1f}
+  body.dark{background:#262624;color:#ececec}
+  #m{max-width:680px;margin:0 auto}
+</style>
+</head>
+<body>
+<div id="m">Carregando o motor...</div>
+<script src="motor.js"></script>
+<script>
+  var q = new URLSearchParams(location.search);
+  if (q.get('tema') === 'escuro') document.body.className = 'dark';
+  if (q.get('w')) document.getElementById('m').style.maxWidth = q.get('w') + 'px';
+  window.DEMO = {
+    resumo: 'Demonstração do motor: mapa, cena, passos, corrida, números, cartões, quiz e ações.',
+    tema: q.get('tema') || undefined,
+    blocos: [
+      { t: 'nota', tom: 'info', x: 'Tudo aqui foi montado só com dados. Clica, aperta e explora.' },
+      { t: 'mapa', h: 'Mapa mental', centro: 'Kaggle', sub: 'Site do Google', ramos: [
+        'Notebook na nuvem|Código roda lá|O código roda numa máquina do Google, não no teu computador.',
+        '2 GPUs T4 grátis|30h por semana|Duas placas de 15 GB cada. A cota zera toda semana.',
+        'Notebook salvo|Fica guardado|As células com teu código continuam lá depois que a sessão cai.',
+        'Datasets|Disco fixo|É o lugar pra guardar o que não pode sumir, tipo o modelo.',
+        { n: 'Sessão temporária', s: 'Reiniciou, apagou', d: 'Quando a sessão reinicia, tudo que estava na máquina some.', cor: 'coral' },
+        { n: 'Limites', s: 'Máx 12h seguidas', d: 'Cada sessão dura no máximo 12h e cai se ficar parada.', cor: 'coral' }
+      ] },
+      { t: 'cena', h: 'Cena animada', cols: 4, dica: 'Aperta Run All',
+        grupos: [{ n: 'Máquina do Google', de: [2, 1], ate: [4, 2] }],
+        nos: [
+          { id: 'nav', n: 'Teu navegador', s: 'Esperando', c: 1, l: 1, a: 2, cor: 'cinza', ic: 'browser' },
+          { id: 'nb', n: 'Notebook', s: 'Fica salvo', c: 2, l: 1, w: 3, ic: 'notebook' },
+          { id: 'gpu', n: '2 GPUs T4', c: 2, l: 2, barra: 0, off: true },
+          { id: 'chat', n: 'Chat', s: 'Open WebUI', c: 3, l: 2, off: true },
+          { id: 'tun', n: 'Túnel', s: 'O link', c: 4, l: 2, off: true }
+        ],
+        elos: [['nav', 'nb'], ['nb', 'gpu'], ['gpu', 'chat'], ['chat', 'tun']],
+        botoes: [
+          { n: 'Run All', ic: 'player-play', faz: [['zera'], ['txt', 'nav', 'Mandando rodar'], ['diz', 'Teu navegador manda o Kaggle rodar...'], ['voa', 'nav', 'nb'],
+            ['diz', 'Bonsai sobe nas 2 GPUs'], ['voa', 'nb', 'gpu'], ['liga', 'gpu'], ['barra', 'gpu', 0.57], ['espera', 700],
+            ['diz', 'Sobe o chat e o túnel'], ['voa', 'gpu', 'chat'], ['liga', 'chat'], ['voa', 'chat', 'tun'], ['liga', 'tun'], ['flui', 'chat', 'tun'],
+            ['txt', 'nav', 'Chat aberto'], ['diz', 'Tudo no ar!', 'ok'], ['festa', 'nav']] },
+          { n: 'Sessão reinicia', ic: 'refresh', faz: [['zera'], ['cor', 'nav', 'vermelho'], ['txt', 'nav', 'Link caiu'], ['pisca', 'nb'], ['diz', 'Tudo apagado. Só o notebook ficou.', 'erro']] },
+          { n: 'Stop session', ic: 'power', faz: [['zera'], ['diz', 'Sessão desligada: a cota parou de gastar', 'ok']] }
+        ] },
+      { t: 'passos', h: 'Passos', itens: [
+        { n: 'Baixa o modelo', s: '7 GB', d: 'O Bonsai vai pro disco temporário da máquina.', ic: 'download' },
+        { n: 'Sobe nas GPUs', s: '2 placas T4', d: 'O modelo é dividido entre as duas placas.', ic: 'cpu' },
+        { n: 'Abre o chat', s: 'Open WebUI', d: 'A tela estilo ChatGPT liga no modelo.', ic: 'message' },
+        { n: 'Gera o link', s: 'Túnel', d: 'Um endereço público aponta pra tela.', ic: 'link' }
+      ] },
+      { t: 'corrida', h: 'Corrida', un: 's', menor: true, nota: 'Tempos estimados, não medidos', itens: ['Do zero|50', 'HTML único|40', 'Motor + dados|10'] },
+      { t: 'numeros', h: 'Números', itens: [
+        { n: 'Cota usada', v: 3.4, un: 'h', de: 30 },
+        { n: 'Velocidade', v: 20.8, un: 'tok/s', s: 'escrevendo', cor: 'roxo' },
+        { n: 'Custo', v: 0, pre: 'R$ ', s: 'Kaggle é de graça' }
+      ] },
+      { t: 'cartoes', h: 'Cartões', itens: [
+        { n: 'Draft session', s: 'Com a aba aberta', d: 'Bom pra testar. Cai se o Kaggle achar que ninguém está usando.', ic: 'edit' },
+        { n: 'Save & Run All', s: 'Em segundo plano', d: 'Roda até 12h sem aba aberta. O link muda a cada vez.', ic: 'cloud', top: true, tag: 'recomendado', p: 'Como usar o Save & Run All?' },
+        { n: 'Colab pago', s: 'A partir de R$ 58', d: 'Mais estável, mas custa unidades por hora.', ic: 'coin' }
+      ] },
+      { t: 'quiz', h: 'Teste rápido', q: 'A sessão reiniciou. O que continua salvo?', ops: ['O modelo de 7 GB', 'O notebook com as células', 'A conta do chat'], certa: 1, ex: 'Isso. Só o notebook fica; o resto mora na máquina emprestada.' }
+    ],
+    acoes: [{ n: 'Desligar a sessão', p: 'Desliga a sessão do Kaggle agora', top: true, ic: 'power' }, 'Deixar ligada|Deixa a sessão ligada']
+  };
+  window.API = Motor.render('m', window.DEMO);
+</script>
+</body>
+</html>
